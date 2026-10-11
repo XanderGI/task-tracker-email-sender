@@ -10,6 +10,7 @@ import org.springframework.kafka.annotation.DltHandler;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.annotation.RetryableTopic;
 import org.springframework.kafka.retrytopic.DltStrategy;
+import org.springframework.kafka.support.KafkaHeaders;
 import org.springframework.mail.MailAuthenticationException;
 import org.springframework.mail.MailParseException;
 import org.springframework.messaging.handler.annotation.Header;
@@ -37,8 +38,8 @@ public class EmailSendingTaskListener {
 
     @DltHandler
     public void handleDlt(EmailSendingTaskEvent event,
-                          @Header(name = "kafka_exception-cause-fqcn", required = false) String exceptionClass,
-                          @Header(name = "kafka_exception-message", required = false) String exceptionMessage) {
+                          @Header(name = KafkaHeaders.EXCEPTION_CAUSE_FQCN, required = false) String exceptionClass,
+                          @Header(name = KafkaHeaders.EXCEPTION_MESSAGE, required = false) String exceptionMessage) {
 
         boolean badRecipient = InvalidRecipientException.class.getName().equals(exceptionClass);
 
