@@ -7,7 +7,7 @@ services:
     environment:
       - MP_MAX_MESSAGES=100
       - MP_DATABASE=/data/mailpit.db
-      - TZ=Europe/yekaterinburg
+      - TZ=Europe/Moscow
     volumes:
       - mailpit_data:/data
 
