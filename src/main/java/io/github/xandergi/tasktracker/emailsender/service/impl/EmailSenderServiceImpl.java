@@ -31,9 +31,8 @@ public class EmailSenderServiceImpl implements EmailSenderService {
         message.setSubject(title);
         message.setText(text);
 
-        log.info("Receive event: email={}, title={}, text={}",
-                recipient, title, text);
-
+        log.info("Receive event: email={}, title={}",
+                recipient, title);
         try {
             mailSender.send(message);
         } catch (MailSendException e) {
