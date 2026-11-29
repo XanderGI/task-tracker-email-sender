@@ -8,6 +8,6 @@
 
 ## Запуск
 
-В общем Compose SMTP-сервером служит Mailpit. Письма можно открыть в его веб-интерфейсе по `http://127.0.0.1:8025` на машине с Docker. [Запуск полного стека](https://github.com/XanderGI/task-tracker-deploy#полный-стек).
+Сервис запускается в составе Task Tracker. В базовой конфигурации письма идут в Mailpit и доступны по `http://127.0.0.1:8025` на машине с Docker. Инструкция запуска всего проекта находится в [`task-tracker-deploy`](https://github.com/XanderGI/task-tracker-deploy#полный-стек).
 
 Для запуска из IDE нужны Kafka (`localhost:9094`) и Mailpit (`localhost:1025` для SMTP). Адрес отправителя задаётся свойством `spring.mail.from`.
